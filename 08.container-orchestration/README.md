@@ -2,7 +2,6 @@
 duration: 3 hours
 ---
 
-
 # Container orchestration with Kubernetes
 
 The portability and reproducibility of a containerized process mean we have an opportunity to move and scale our containerized applications across clouds and data centers. Containers effectively guarantee that those applications run the same way anywhere, allowing us to quickly and easily take advantage of all these environments. Furthermore, as we scale our applications up, we’ll want some tools to help automate the maintenance of those applications, able to replace failed containers automatically and manage the rollout of updates and reconfigurations of those containers during their lifecycle. Tools to manage, scale, and maintain containerized applications are called **orchestrators**.
@@ -11,7 +10,7 @@ The portability and reproducibility of a containerized process mean we have an o
 
 - Manage containers
 - Ensure that there is no downtime (SLA requirement)
-  
+
 ## Container orchestration services
 
 - Deployment
@@ -22,11 +21,11 @@ The portability and reproducibility of a containerized process mean we have an o
 ## Containers complexity
 
 - Provisioning and deployment
-- Configuration and scheduling 
+- Configuration and scheduling
 - Resource allocation
-- Container availability 
+- Container availability
 - Scaling or removing containers based on balancing workloads across your infrastructure
-- Load balancing and traffic routing 
+- Load balancing and traffic routing
 - Monitoring container health
 - Configuring applications based on the container in which they will run
 - Keeping interactions between containers secure
@@ -38,7 +37,7 @@ The portability and reproducibility of a containerized process mean we have an o
 - Docker Swarm
 - LXD/Incus
 
-## Kubernetes 
+## Kubernetes
 
 **Kubernetes** - an open-source system for automating deployment, scaling, and management of containerized applications.
 
@@ -83,7 +82,7 @@ Consists of:
 
 - The smallest deployable units of computing
 - Group of one or more containers (tightly coupled)
-- Could be *replicated* (scaled horizontally)
+- Could be _replicated_ (scaled horizontally)
 - Ephemeral, disposable entities (The Pod remains on the node until the Pod finishes execution, the Pod object is deleted, the Pod is evicted for lack of resources, or the node fails.)
 
 Example of `.yaml` (or `.yml`) file:
@@ -95,14 +94,14 @@ metadata:
   name: redis
 spec:
   containers:
-  - name: redis
-    image: redis
-    volumeMounts:
-    - name: redis-storage
-      mountPath: /data/redis
+    - name: redis
+      image: redis
+      volumeMounts:
+        - name: redis-storage
+          mountPath: /data/redis
   volumes:
-  - name: redis-storage
-    emptyDir: {}
+    - name: redis-storage
+      emptyDir: {}
 ```
 
 ### Kubernetes Objects: Deployment
@@ -129,10 +128,10 @@ spec:
         app: nginx
     spec:
       containers:
-      - name: nginx
-        image: nginx:1.14.2
-        ports:
-        - containerPort: 80
+        - name: nginx
+          image: nginx:1.14.2
+          ports:
+            - containerPort: 80
 ```
 
 [Read more](https://kubernetes.io/docs/concepts/workloads/pods/)
@@ -155,17 +154,17 @@ spec:
     app: nginx
   ports:
     - protocol: TCP
-      port: 80
-      targetPort: 9376
+      port: 9376
+      targetPort: 80
 ```
 
 ## Kubernetes object management
 
-| Management technique             | Operates on          |Recommended environment |
-|----------------------------------|----------------------|------------------------|
-| Imperative commands              | Live objects         | Development projects   |
-| Imperative object configuration  | Individual files     | Production projects    |
-| Declarative object configuration | Directories of files | Production projects    |
+| Management technique             | Operates on          | Recommended environment |
+| -------------------------------- | -------------------- | ----------------------- |
+| Imperative commands              | Live objects         | Development projects    |
+| Imperative object configuration  | Individual files     | Production projects     |
+| Declarative object configuration | Directories of files | Production projects     |
 
 **Examples:**
 
@@ -205,14 +204,15 @@ project/k8s/development
 ## Pod storage
 
 Kubernetes volumes:
+
 - Similar to Docker volumes
 - Many types supported
 
 Volume types:
+
 - `emptyDir` - ephemeral (exist as long as Pod is running on that Node)
 - `hostPath` - mounts a directory from the Node
 - ... many of other types
-
 
 [Read more](https://kubernetes.io/docs/concepts/storage/volumes/)
 
@@ -220,14 +220,14 @@ Volume types:
 
 Communications types:
 
-1. Highly-coupled container-to-container   
-  Solved by Pods and `localhost`
-2. Pod-to-Pod   
-  Pods on a node can communicate with all pods on all nodes
-3. Pod-to-Service   
-  Covered by Services
-4. External-to-Service   
-  Covered by Ingress
+1. Highly-coupled container-to-container  
+   Solved by Pods and `localhost`
+2. Pod-to-Pod  
+   Pods on a node can communicate with all pods on all nodes
+3. Pod-to-Service  
+   Covered by Services
+4. External-to-Service  
+   Covered by Ingress
 
 [Read more](https://kubernetes.io/docs/concepts/cluster-administration/networking/)
 
@@ -244,4 +244,4 @@ Communications types:
 
 ---
 
-*The content of this document, including all text, images, and associated materials, is the exclusive property of Adaltas and is protected by applicable copyright laws. Unauthorized distribution, reproduction, or sharing of this content, in whole or in part, is strictly prohibited without the express written consent of the author(s). Any violation of this restriction may result in legal action and the imposition of penalties as prescribed by law.*
+_The content of this document, including all text, images, and associated materials, is the exclusive property of Adaltas and is protected by applicable copyright laws. Unauthorized distribution, reproduction, or sharing of this content, in whole or in part, is strictly prohibited without the express written consent of the author(s). Any violation of this restriction may result in legal action and the imposition of penalties as prescribed by law._
