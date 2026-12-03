@@ -138,7 +138,7 @@ Platforms implementing service mesh:
 
 **Istio** - a platform that implements service mesh (provides a uniform way to secure, connect, and monitor microservices).
 
-![Istio architecture](image/istio.jpg)
+![Istio architecture](image/istio.svg)
 
 ### Istio: usecases
 
